@@ -1,0 +1,22 @@
+[Unit]
+Description=A-share unified research controller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=a-share
+Group=a-share
+WorkingDirectory=/opt/a-share/app
+EnvironmentFile=/etc/a-share/a-share.env
+Environment=A_SHARE_STATE_DIR=/var/lib/a-share
+ExecStart=/opt/a-share/.venv/bin/python /opt/a-share/app/controller.py run --check-interval-sec 10
+Restart=always
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=30
+StateDirectory=a-share
+StateDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target

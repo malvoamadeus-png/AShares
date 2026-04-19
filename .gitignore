@@ -1,0 +1,41 @@
+# Backend-only repository whitelist
+# Default: ignore everything, then explicitly allow backend runtime files.
+/*
+
+# Keep gitignore itself
+!/.gitignore
+
+# Root backend Python entrypoints and modules
+!/*.py
+
+# Root SQL migrations / schemas
+!/*.sql
+
+# Runtime prompt and dependency manifest
+!/DeepResearchPrompt.txt
+!/requirements.txt
+
+# Shared backend package
+!/shared/
+!/shared/**
+
+# Deployment artifacts
+!/deployment/
+!/deployment/**
+
+# Common local-only / generated files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+.env
+
+# Explicitly exclude non-backend / local directories
+/.claude/
+/miaoxiang/
+/runtime/
+/web/
+/__pycache__/
